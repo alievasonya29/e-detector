@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Е-Детектор</title>
+    <style>
+        body {
+            background-color: #E6E6FA;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background-color: #87CEEB;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #4B0082;
+            margin: 0;
+        }
+        .content {
+            display: flex;
+            gap: 20px;
+        }
+        .left-panel {
+            flex: 1;
+            background-color: #B0E0E6;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #4B0082;
+        }
+        .right-panel {
+            flex: 2;
+            background-color: #F8F8FF;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #4B0082;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #4B0082;
+            border-radius: 5px;
+        }
+        .search-box button {
+            padding: 10px 20px;
+            background-color: #87CEEB;
+            color: #4B0082;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+        }
+        .info-btn {
+            background-color: #87CEEB;
+            color: #4B0082;
+        }
+        .random-btn {
+            background-color: #9370DB;
+            color: white;
+        }
+        .clear-btn {
+            background-color: #BA55D3;
+            color: white;
+        }
+        .e-list {
+            background-color: #F0F8FF;
+            padding: 10px;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .info-title {
+            color: #4B0082;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .info-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        .error {
+            background-color: #FFB6C1;
+            color: #8B0000;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 Е-Детектор — расшифровка пищевых добавок</h1>
+        </div>
+        
+        <div class="content">
+            <div class="left-panel">
+                <h3>Введите номер E:</h3>
+                <form method="POST">
+                    <div class="search-box">
+                        <input type="text" name="e_number" value="{{ e_number or '' }}" placeholder="110 или 150a">
+                        <button type="submit">🔍</button>
+                    </div>
+                </form>
+                
+                <form method="POST">
+                    <input type="hidden" name="e_number" value="{{ e_number or '' }}">
+                    <button type="submit" class="action-btn info-btn">Показать информацию</button>
+                </form>
+                
+                <a href="/random" class="action-btn random-btn">🎲 Случайная добавка</a>
+                <a href="/clear" class="action-btn clear-btn">Очистить</a>
+                
+                <h3>Доступные E-номера:</h3>
+                <div class="e-list">
+                    {% for e in e_list %}{{ e }} {% endfor %}
+                </div>
+            </div>
+            
+            <div class="right-panel">
+                {% if error %}
+                    <div class="error">{{ error }}</div>
+                {% endif %}
+                
+                {% if info %}
+                    <div class="info-title">E{{ e_number }} – {{ info.name }}</div>
+                    <div class="info-content">
+                        <strong>Категория:</strong> {{ info.category }}<br><br>
+                        <strong>Описание:</strong><br>{{ info.description }}<br><br>
+                        <strong>Применение:</strong><br>{{ info.use }}<br><br>
+                        <strong>Возможный вред:</strong><br>{{ info.harm }}<br><br>
+                        <strong>Допустимая норма:</strong><br>{{ info.admissible }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
